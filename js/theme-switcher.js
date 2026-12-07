@@ -27,8 +27,8 @@
   var box=document.createElement('div');
   box.style.cssText='position:fixed;right:18px;bottom:18px;z-index:2000;font:500 12px/1 sans-serif;color:#fff';
   var btn=document.createElement('button');
-  btn.innerHTML='<i class="fa-solid fa-palette"></i> Đổi màu';
-  btn.style.cssText='background:#222;color:#fff;border:1px solid rgba(255,255,255,.3);padding:11px 16px;border-radius:30px;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)';
+  btn.innerHTML='<i class="fa-solid fa-palette"></i>';btn.title='Đổi màu';btn.setAttribute('aria-label','Đổi màu');
+  btn.style.cssText='background:#222;color:#fff;border:1px solid rgba(255,255,255,.3);width:48px;height:48px;font-size:18px;border-radius:50%;cursor:pointer;box-shadow:0 6px 20px rgba(0,0,0,.35)';
   var list=document.createElement('div');
   list.style.cssText='display:none;background:#222;padding:10px;margin-bottom:10px;border-radius:10px;box-shadow:0 6px 20px rgba(0,0,0,.35);min-width:190px';
   P.forEach(function(p){

@@ -285,3 +285,28 @@ h1,h2,h3,h4{font-family:var(--font-brand);font-weight:500;line-height:1.15}
 
 /* Option không chọn: ẩn (muốn hiện lại, xóa class is-hidden trong HTML) */
 .is-hidden{display:none!important}
+
+/* ===== Hero trang chủ: dấu gạch (dots) nằm DƯỚI nút, không đè lên nút – Desktop / Tablet / Mobile ===== */
+.hero,.splash{height:100svh}
+.hero .caption{bottom:max(12vh,64px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.hero .dots{position:static;margin-top:2.2rem;justify-content:flex-start}
+@media(max-width:991px){                      /* Tablet */
+  .hero .caption{bottom:max(10vh,56px)}
+  .hero .caption h1{font-size:clamp(2.2rem,7vw,3.6rem)}
+  .hero .dots{margin-top:1.9rem}
+}
+@media(max-width:575px){                      /* Mobile */
+  .hero .caption{bottom:max(9vh,48px)}
+  .hero .caption h1{font-size:2.1rem;margin-bottom:1.1rem}
+  .hero .btn-yu{padding:.75rem 1.8rem;font-size:.7rem;letter-spacing:.24em}
+  .hero .dots{margin-top:1.6rem;gap:8px}
+  .hero .dots button{width:26px}
+  .hero .dots button.active{width:40px}
+}
+@media(max-height:500px){                     /* Điện thoại xoay ngang */
+  .hero .caption h1{font-size:1.8rem;margin-bottom:.8rem}
+  .hero .dots{margin-top:1rem}
+}
+@media(max-height:500px){.hero,.splash{min-height:380px}}
+
+#cong-trinh,#lien-he{scroll-margin-top:70px}
