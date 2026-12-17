@@ -1,0 +1,94 @@
+/* =========================================================
+   YUUGENA – Trang công trình: chế độ ĐI DẠO 3D (scroll = bước đi trong công trình)
+   ========================================================= */
+.t-intro{position:relative;min-height:100vh;min-height:100svh;color:#fff;background-size:cover;background-position:center;display:flex;align-items:flex-end;padding:140px 0 90px}
+.t-intro::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,8,7,.62),rgba(10,8,7,.35) 40%,rgba(10,8,7,.88))}
+.t-intro .container{position:relative}
+.t-intro h1{font-size:clamp(2.6rem,7vw,5.6rem);margin:.3rem 0 0}
+.t-intro .line{background:var(--accent)}
+.t-intro .info-box dd{color:#fff}
+.t-intro .lead-text{font-size:1.1rem;max-width:620px;opacity:.92}
+.t-intro .sub-text{max-width:620px;opacity:.75;font-size:.95rem}
+.t-go{display:inline-flex;align-items:center;gap:.9rem;margin-top:1.8rem}
+.t-go i{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(6px)}}
+
+/* ---- Sân khấu 3D ---- */
+.tour-track{position:relative}
+.tour-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;color:#fff;
+  background:radial-gradient(ellipse at 50% 38%,#1c2735 0%,#0d131b 62%,#070a0f 100%)}
+.tour-cam{position:absolute;inset:0;perspective:1000px;perspective-origin:50% 50%}
+.tour-rig{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;transform-origin:0 0}
+.tour-world{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
+.tf{position:absolute;left:0;top:0;opacity:0;visibility:hidden;margin:0;backface-visibility:hidden}
+.tf a{display:block;width:100%;height:100%;overflow:hidden;cursor:zoom-in;background:#151d28;
+  box-shadow:0 30px 70px -20px rgba(0,0,0,.75),0 0 0 1px rgba(255,255,255,.06)}
+.tf img{width:100%;height:100%;object-fit:cover;display:block;-webkit-user-drag:none;user-select:none}
+.tf.gate{display:flex;align-items:center;justify-content:center;text-align:center;pointer-events:none}
+.tf.gate .g{width:100%}
+.g-floor{display:block;font-family:var(--font-body);font-size:.2em;letter-spacing:.5em;text-transform:uppercase;color:var(--accent);font-weight:500;margin-bottom:.5em;text-indent:.5em}
+.tf.gate h2{font-size:1em;margin:0;line-height:1.05;text-shadow:0 6px 40px rgba(0,0,0,.6);color:#fff}
+.tf.gate .g-line{display:block;width:1.3em;height:1px;background:var(--accent);margin:.5em auto 0}
+.tour-vig{position:absolute;inset:0;pointer-events:none;z-index:2;
+  background:radial-gradient(ellipse at center,transparent 45%,rgba(4,6,9,.62) 100%),
+             linear-gradient(180deg,rgba(4,6,9,.55),transparent 18%,transparent 70%,rgba(4,6,9,.7))}
+
+/* ---- Giao diện trên sân khấu ---- */
+.tour-ui{position:absolute;inset:0;z-index:5;pointer-events:none}
+.tour-ui button{pointer-events:auto}
+.t-chap{position:absolute;left:clamp(16px,4vw,56px);bottom:clamp(64px,9vh,90px);max-width:min(60vw,520px)}
+.t-floor{display:block;font-size:.7rem;letter-spacing:.4em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.t-name{display:block;font-family:var(--font-brand);font-weight:500;font-size:clamp(1.5rem,3.2vw,2.5rem);line-height:1.1;margin:.2rem 0 .4rem;transition:opacity .4s}
+.t-count{font-size:.72rem;letter-spacing:.3em;opacity:.7}
+.t-chap.swap .t-name,.t-chap.swap .t-floor{opacity:0}
+.t-floors{position:absolute;right:clamp(14px,3vw,44px);top:50%;transform:translateY(-50%);list-style:none;margin:0;padding:0;height:min(46vh,360px);display:flex;flex-direction:column-reverse;justify-content:space-between;align-items:flex-end}
+.t-floors::before{content:"";position:absolute;right:5px;top:6px;bottom:6px;width:1px;background:rgba(255,255,255,.3)}
+.t-floors li{position:relative;padding-right:22px;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;opacity:.55;transition:.4s;cursor:pointer;pointer-events:auto;white-space:nowrap}
+.t-floors li::after{content:"";position:absolute;right:2px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#0d131b;border:1px solid rgba(255,255,255,.7)}
+.t-floors li.on{opacity:1;color:#fff}
+.t-floors li.on::after{background:var(--accent);border-color:var(--accent)}
+.t-mark{position:absolute;right:-1px;width:13px;height:13px;margin-top:-6.5px;border-radius:50%;border:2px solid var(--accent);box-shadow:0 0 18px var(--accent);pointer-events:none}
+.t-title-floor{position:absolute;right:clamp(14px,3vw,44px);top:calc(50% - min(23vh,180px) - 34px);font-size:.6rem;letter-spacing:.4em;text-transform:uppercase;opacity:.55}
+.t-btns{position:absolute;right:clamp(14px,3vw,44px);bottom:clamp(60px,8vh,84px);display:flex;gap:8px}
+.t-btns button{display:inline-flex;align-items:center;gap:.6rem;background:rgba(10,14,20,.55);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.35);color:#fff;
+  height:42px;padding:0 1rem;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;transition:.3s}
+.t-btns button:hover{background:var(--accent);border-color:var(--accent)}
+.t-btns .sq{width:42px;padding:0;justify-content:center}
+.t-prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.14)}
+.t-prog i{display:block;height:100%;width:0;background:var(--accent)}
+.t-hint{position:absolute;left:50%;bottom:clamp(64px,9vh,92px);transform:translateX(-50%);text-align:center;font-size:.68rem;letter-spacing:.4em;text-transform:uppercase;transition:opacity .6s;opacity:.9}
+.t-hint .m{display:block;width:22px;height:36px;border:1.5px solid #fff;border-radius:12px;margin:0 auto .8rem;position:relative}
+.t-hint .m::after{content:"";position:absolute;left:50%;top:7px;width:3px;height:7px;margin-left:-1.5px;background:#fff;border-radius:2px;animation:wheel 1.5s infinite}
+@keyframes wheel{0%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(12px)}}
+.t-hint.off{opacity:0}
+/* danh sách không gian */
+.t-menu{position:absolute;z-index:8;right:clamp(14px,3vw,44px);bottom:calc(clamp(60px,8vh,84px) + 54px);width:min(340px,86vw);max-height:60vh;overflow:auto;
+  background:rgba(10,14,20,.92);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);padding:.6rem;display:none}
+.t-menu.open{display:block}
+.t-menu button{display:flex;width:100%;gap:1rem;align-items:baseline;text-align:left;background:none;border:0;color:#fff;padding:.7rem .8rem;border-bottom:1px solid rgba(255,255,255,.08)}
+.t-menu button:hover,.t-menu button.on{background:rgba(255,255,255,.08)}
+.t-menu small{font-size:.6rem;letter-spacing:.25em;text-transform:uppercase;color:var(--accent);min-width:88px}
+.t-menu span{font-family:var(--font-brand);font-size:1.15rem}
+/* nav trong lúc đi dạo */
+.yu-nav.tour-mode{background:rgba(8,11,16,.42)!important;color:#fff!important;backdrop-filter:blur(10px);box-shadow:none!important}
+/* kết thúc */
+.t-outro{padding:90px 0 0;text-align:center}
+.t-outro h2{font-size:clamp(2rem,4vw,3rem)}
+
+@media(max-width:767px){
+  .t-btns button span{display:none}
+  .t-btns button{width:42px;padding:0;justify-content:center}
+  .t-chap{bottom:78px;max-width:62vw}
+  .t-floors{height:34vh}
+  .t-floors li{font-size:0;padding-right:16px}
+  .t-floors li.on{font-size:.6rem}
+  .t-title-floor{display:none}
+  .t-btns{bottom:70px}
+  .t-intro{padding:120px 0 60px}
+}
+@media(prefers-reduced-motion:reduce){.t-go i,.t-hint .m::after{animation:none}}
+
+.tf.gate .g{position:relative}
+.tf.gate .g::before{content:"";position:absolute;left:-12%;right:-12%;top:-45%;bottom:-45%;z-index:-1;background:radial-gradient(ellipse at center,rgba(4,6,9,.78) 0%,rgba(4,6,9,.45) 45%,transparent 72%)}
+.t-chap{text-shadow:0 2px 18px rgba(0,0,0,.85)}
+.t-chap::before{content:"";position:absolute;left:-60px;right:-40px;top:-40px;bottom:-30px;z-index:-1;background:radial-gradient(ellipse at 30% 60%,rgba(4,6,9,.7),transparent 70%)}
