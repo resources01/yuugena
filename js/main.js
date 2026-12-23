@@ -63,7 +63,21 @@
   var lb=$('#lightbox'),k=0,timer=null,playing=false;
   if(lb&&G.length){
     var lim=$('img',lb),lc=$('.c',lb),lpl=$('.pl',lb);
-    var show=function(n){k=(n+G.length)%G.length;lim.src=G[k];lc.textContent=(k+1)+' / '+G.length;(new Image()).src=G[(k+1)%G.length];if(playing)bar($('.lb-bar',lb))};
+    /* Chuyển ảnh nhẹ: 2 lớp ảnh chồng nhau, ảnh mới tải xong mới mờ dần vào (crossfade + zoom rất nhẹ) */
+    var lim2=lim.cloneNode(false);lim.parentNode.insertBefore(lim2,lim.nextSibling);
+    var layers=[lim,lim2],front=0,token=0;
+    var swap=function(src){
+      var t=++token,nx=layers[1-front],cu=layers[front],fired=false;
+      var done=function(){
+        if(fired||t!==token)return;fired=true;
+        /* ảnh mới bắt đầu zoom + mờ vào NGAY, ảnh cũ vẫn tiếp tục zoom trong lúc mờ đi => chuyển động liền mạch, không khựng */
+        nx.classList.remove('z');void nx.offsetWidth;nx.classList.add('z','on');
+        cu.classList.remove('on');front=1-front;
+        setTimeout(function(){if(!cu.classList.contains('on'))cu.classList.remove('z')},1400);
+      };
+      nx.onload=done;nx.onerror=done;nx.removeAttribute('src');nx.src=src;
+    };
+    var show=function(n){k=(n+G.length)%G.length;swap(G[k]);lc.textContent=(k+1)+' / '+G.length;(new Image()).src=G[(k+1)%G.length];if(playing)bar($('.lb-bar',lb))};
     var setPlay=function(on){
       playing=on;clearInterval(timer);lb.classList.toggle('playing',on);label(lpl,on);
       if(on){bar($('.lb-bar',lb));timer=setInterval(function(){show(k+1)},3000)}
