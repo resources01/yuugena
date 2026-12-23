@@ -37,8 +37,9 @@ h1,h2,h3,h4{font-family:var(--font-brand);font-weight:500;line-height:1.15}
 
 /* ---------- Slider dùng chung ---------- */
 .slider{position:absolute;inset:0;overflow:hidden;background:var(--dark)}
-.slider .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;background-size:cover;background-position:center}
-.slider .slide.active{opacity:1;animation:kb 6s ease-out forwards}
+.slider .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease;will-change:opacity,transform;background-size:cover;background-position:center}
+.slider .slide.active,.slider .slide.leaving{animation:kb 7s linear forwards}
+.slider .slide.active{opacity:1}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.07)}}
 
 /* ---------- Splash (index.html) ---------- */

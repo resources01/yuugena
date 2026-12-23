@@ -15,8 +15,12 @@
   $$('[data-slider]').forEach(function(box){
     var slides=$$('.slide',box),caps=$$('.cap-item',box),dots=$$('.dots button',box),i=0,t;
     function go(n){
-      slides[i].classList.remove('active');if(caps[i])caps[i].classList.remove('active');if(dots[i])dots[i].classList.remove('active');
+      var old=slides[i];
+      /* ảnh cũ giữ chuyển động zoom trong lúc mờ đi (class leaving) => không bị giật về kích thước ban đầu */
+      old.classList.add('leaving');setTimeout(function(){old.classList.remove('leaving')},1500);
+      old.classList.remove('active');if(caps[i])caps[i].classList.remove('active');if(dots[i])dots[i].classList.remove('active');
       i=(n+slides.length)%slides.length;
+      slides[i].classList.remove('leaving');
       slides[i].classList.add('active');if(caps[i])caps[i].classList.add('active');if(dots[i])dots[i].classList.add('active');
     }
     function start(){t=setInterval(function(){go(i+1)},3000)}
